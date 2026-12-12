@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "MailStudio Email Template Service",
+    "_postman_id": "mailstudio-local-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/health"
+      }
+    },
+    {
+      "name": "Create template",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Welcome\", \"subject\": \"Hello {{ first_name }}\", \"html_content\": \"<h1>Hello {{ first_name }}</h1>\"}"
+        },
+        "url": "http://127.0.0.1:8000/api/templates"
+      }
+    },
+    {
+      "name": "List templates",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/templates"
+      }
+    },
+    {
+      "name": "Preview template (replace ID)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"variables\": {\"first_name\": \"Alex\"}}"
+        },
+        "url": "http://127.0.0.1:8000/api/templates/1/preview"
+      }
+    }
+  ]
+}
